@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Together</title>
+<style>
+:root{--blue:#6577ee;--pink:#f17cb5;--ink:#252b52;--muted:#7d829b;--bg:#f6f7ff;--card:#fff;--line:#e8e9f6}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#edf1ff,#fff2f9);font-family:Inter,system-ui,Segoe UI,Arial;color:var(--ink)}
+button,input,textarea{font:inherit}button{border:0;cursor:pointer}.wrap{max-width:980px;margin:24px auto;padding:12px}
+.shell{background:var(--card);border-radius:26px;box-shadow:0 16px 45px #6670a11c;overflow:hidden;border:1px solid #fff}
+.top{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(110deg,#e9edff,#fff0f8)}
+.logo{font-weight:850;font-size:24px;color:#5866d9}.logo span{color:#ec70a8}.sub{font-size:12px;color:var(--muted)}.pill{border-radius:999px;padding:8px 12px;background:#fff;color:#6973df;font-size:12px;font-weight:700}
+main{padding:20px}.auth{max-width:430px;margin:25px auto;padding:25px;border:1px solid var(--line);border-radius:22px;background:#fff}.auth h2{margin:0 0 8px}.auth p{color:var(--muted);font-size:14px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,textarea{width:100%;padding:12px 13px;border:1px solid #dfe2f4;border-radius:12px;outline:none;color:var(--ink);background:white}input:focus,textarea:focus{border-color:#7b83ed;box-shadow:0 0 0 3px #7b83ed18}
+.btn{padding:10px 14px;border-radius:12px;font-weight:700;background:linear-gradient(100deg,var(--blue),var(--pink));color:white}.btn.secondary{background:#f1f2ff;color:#626bd7}.btn.ghost{background:#fff;border:1px solid var(--line);color:#646bd2}.btn.danger{background:#fff1f5;color:#cf5b87}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.link{color:#6872df;text-decoration:none;font-weight:700;font-size:13px;cursor:pointer}.notice{padding:11px;border-radius:12px;background:#f3f4ff;color:#626bd2;font-size:13px;margin:12px 0}.error{background:#fff0f4;color:#c24b78}.success{background:#effbf5;color:#29865d}.hidden{display:none!important}
+nav{display:flex;gap:5px;padding:10px;border-top:1px solid var(--line);background:#fff;position:sticky;bottom:0}nav button{flex:1;background:transparent;padding:10px 4px;border-radius:12px;color:#8b8fa8;font-weight:700;font-size:13px}nav button.active{background:#eef0ff;color:#6571df}
+.pageTitle{display:flex;justify-content:space-between;align-items:center;margin:4px 0 18px}.pageTitle h2{margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px}.user{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:white;font-weight:800;background:linear-gradient(135deg,#7180ef,#ef83b8);flex-shrink:0}.user h3{margin:0;font-size:15px;cursor:pointer}.user small{color:var(--muted)}.user .btn{padding:8px 12px;font-size:12px}.card p{font-size:13px;color:var(--muted);line-height:1.5}.stats{display:flex;gap:18px;color:var(--muted);font-size:13px;margin:12px 0}.stats b{color:var(--ink)}.statBtn{background:none;padding:4px 6px;border-radius:8px;color:var(--muted)}.statBtn:hover{background:#f3f4ff}
+.list{display:flex;flex-direction:column;gap:10px}.chatrow{padding:12px;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;gap:10px;cursor:pointer}.chatrow:hover{background:#fafaff}.chatrow .details{flex:1;min-width:0}.chatrow .details b{display:block}.chatrow .details small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.chatview{display:flex;flex-direction:column;height:440px;border:1px solid var(--line);border-radius:18px;overflow:hidden}.chathead{padding:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.msgs{padding:14px;overflow:auto;flex:1;background:#fafaff;display:flex;flex-direction:column;gap:9px}.bubble{max-width:75%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.4}.bubble.mine{align-self:flex-end;background:#e8ebff;border-bottom-right-radius:5px}.bubble.theirs{align-self:flex-start;background:#ffeaf4;border-bottom-left-radius:5px}.sendbar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.sendbar input{flex:1}.empty{text-align:center;padding:34px 12px;color:var(--muted)}.moods{display:flex;gap:8px;flex-wrap:wrap}.moods button{background:#f6f4ff;border:1px solid var(--line);border-radius:12px;padding:10px}.moods button.selected{border-color:#737de8;background:#eef0ff}.feature{display:flex;gap:10px;align-items:center}.feature .emoji{font-size:25px}.feature h3{margin:0;font-size:14px}.feature p{margin:4px 0 0}.profileHero{text-align:center;padding:22px}.profileHero .avatar{margin:auto;width:74px;height:74px;font-size:22px}.profileHero h2{margin:10px 0 3px}.footnote{font-size:12px;color:var(--muted);text-align:center;margin:12px}.tag{font-size:11px;padding:3px 8px;border-radius:999px;background:#f3f4ff;color:#626bd7;font-weight:700;display:inline-block;margin-left:6px}
+@media(max-width:640px){.wrap{margin:0;padding:0}.shell{border-radius:0;min-height:100vh}.grid{grid-template-columns:1fr}.top{padding:15px}.main{padding:14px}.auth{margin:10px auto;padding:20px}.pageTitle h2{font-size:21px}.chatview{height:calc(100vh - 220px);min-height:350px}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="shell">
+  <header class="top">
+    <div><div class="logo">Together<span> ♥</span></div><div class="sub">A little closer, every day</div></div>
+    <div id="headerRight"></div>
+  </header>
+  <main id="main"><section class="auth"><h2>Loading Together…</h2><p>Please wait while the app starts.</p></section></main>
+  <nav id="nav" class="hidden"></nav>
+</div><div class="footnote">Together · Sub-1s messaging, follow & search</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+window.addEventListener('error', function(event) {
+  const main = document.getElementById('main');
+  if (main) {
+    main.innerHTML = `<section class="auth"><h2>App could not start</h2><p style="color:#c24b78">${esc(event.message || 'A JavaScript error occurred')}</p><p>Refresh the page.</p></section>`;
+  }
+});
+
+const RAW_API_URL = "https://zzaddhbndlllzyubamsh.supabase.co/rest/v1/";
+const SUPABASE_URL = RAW_API_URL.replace(/\/rest\/v1\/?$/, "");
+const SUPABASE_ANON_KEY = "sb_publishable_y1vyz0DYaewRnAYjjmjGnA_cHcN8dyE";
+const sb = (SUPABASE_URL && SUPABASE_ANON_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const key = 'togetherPrototype_v10';
+let db = null;
+try { db = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { db = null; }
+if (!db || typeof db !== 'object') {
+  db = { moods: {}, answers: {}, diaries: {}, importantDates: {}, current: null };
+}
+db.moods = db.moods || {};
+db.answers = db.answers || {};
+db.diaries = db.diaries || {};
+db.importantDates = db.importantDates || {};
+db.current = null;
+
+function save() {
+  try { localStorage.setItem(key, JSON.stringify(db)); } catch (e) {}
+}
+save();
+
+let tab = 'home', chatWith = null, viewedUser = null, searchTerm = '', authBanner = '';
+let allFollowsRows = [];
+let cachedUsers = [];
+let cachedMessages = [];
+let busyFollow = false;
+let msgChannel = null;
+
+const validUsername = n => /^[a-z0-9_.]{3,24}$/.test(n);
+const cleanUser = n => String(n || '').trim().replace(/^@/, '').toLowerCase();
+
+function normalizeMsg(m) {
+  return {
+    id: String(m.id ?? ('m-' + Math.random())),
+    sender_username: cleanUser(m.sender_username),
+    receiver_username: cleanUser(m.receiver_username),
+    content: String(m.content ?? ''),
+    created_at: m.created_at || new Date().toISOString()
+  };
+}
+
+function mergeMessages(incomingList) {
+  const map = new Map();
+  for (const m of cachedMessages) map.set(String(m.id), m);
+  let changed = false;
+  for (const raw of (incomingList || [])) {
+    const nm = normalizeMsg(raw);
+    if (!nm.sender_username || !nm.receiver_username || !nm.content) continue;
+    if (!map.has(nm.id)) {
+      map.set(nm.id, nm);
+      changed = true;
+    }
+  }
+  if (changed) {
+    cachedMessages = [...map.values()].sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+  }
+  return changed;
+}
+
+async function pollMessagesFast() {
+  if (!sb || !db.current) return;
+  const me = cleanUser(db.current);
+  const { data, error } = await sb
+    .from('messages')
+    .select('id,sender_username,receiver_username,content,created_at')
+    .or(`sender_username.eq.${me},receiver_username.eq.${me}`)
+    .order('created_at', { ascending: true })
+    .limit(300);
+
+  if (!error && Array.isArray(data)) {
+    const changed = mergeMessages(data);
+    if (changed) {
+      if (chatWith) {
+        appendChatBubblesOnly();
+      } else if (tab === 'message') {
+        messagePage();
+      }
+    }
+  }
+}
+
+function appendChatBubblesOnly() {
+  const me = cleanUser(db.current);
+  const other = cleanUser(chatWith);
+  const box = $('#msgs');
+  if (!box || !me || !other) return;
+  const convo = cachedMessages.filter(m => {
+    const s = cleanUser(m.sender_username);
+    const r = cleanUser(m.receiver_username);
+    return (s === me && r === other) || (s === other && r === me);
+  });
+  const canSend = iFollow(other);
+  box.innerHTML = `${!canSend ? `<div class="notice">Follow @${esc(other)} first to send messages.</div>` : ''}${convo.map(m => `<div class="bubble ${cleanUser(m.sender_username) === me ? 'mine' : 'theirs'}">${esc(m.content)}</div>`).join('') || '<div class="empty">No messages yet</div>'}`;
+  box.scrollTop = box.scrollHeight;
+}
+
+function startLiveMessageSync() {
+  stopLiveMessageSync();
+  if (!sb || !db.current) return;
+  pollMessagesFast();
+  msgChannel = sb
+    .channel('together-live-msgs-' + cleanUser(db.current))
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
+      if (payload?.new) {
+        const changed = mergeMessages([payload.new]);
+        if (changed) {
+          if (chatWith) appendChatBubblesOnly();
+          else if (tab === 'message') messagePage();
+        }
+      }
+    })
+    .subscribe();
+}
+
+function stopLiveMessageSync() {
+  if (msgChannel && sb) {
+    try { sb.removeChannel(msgChannel); } catch (e) {}
+    msgChannel = null;
+  }
+}
+
+setInterval(() => {
+  if (db.current && (chatWith || tab === 'message')) {
+    pollMessagesFast();
+  }
+}, 1000);
+
+async function syncAllData(force = false) {
+  if (!sb) return;
+  if (!force && cachedUsers.length > 0 && allFollowsRows.length > 0) return;
+
+  const [rpcUsers, profRes, followsRes, msgsRes] = await Promise.all([
+    sb.rpc('together_search_users', { p_query: '' }),
+    sb.from('profiles').select('username,display_name,bio').limit(500),
+    sb.from('follows').select('follower_username,following_username').limit(1000),
+    sb.from('messages').select('id,sender_username,receiver_username,content,created_at').order('created_at', { ascending: true }).limit(500)
+  ]);
+
+  const map = new Map();
+  const addUser = (u, dname = '', bio = '') => {
+    const uname = cleanUser(u);
+    if (!uname) return;
+    const prev = map.get(uname) || { username: uname, display_name: uname, bio: '' };
+    map.set(uname, {
+      username: uname,
+      display_name: dname || prev.display_name || uname,
+      bio: bio || prev.bio || ''
+    });
+  };
+
+  if (!rpcUsers.error && Array.isArray(rpcUsers.data)) {
+    for (const r of rpcUsers.data) addUser(r.username, r.display_name, r.bio);
+  }
+  if (!profRes.error && Array.isArray(profRes.data)) {
+    for (const r of profRes.data) addUser(r.username, r.display_name, r.bio);
+  }
+  if (!followsRes.error && Array.isArray(followsRes.data)) {
+    allFollowsRows = followsRes.data.map(r => ({
+      follower: cleanUser(r.follower_username),
+      following: cleanUser(r.following_username)
+    })).filter(r => r.follower && r.following);
+    for (const r of allFollowsRows) {
+      addUser(r.follower);
+      addUser(r.following);
+    }
+  }
+  if (!msgsRes.error && Array.isArray(msgsRes.data)) {
+    mergeMessages(msgsRes.data);
+    for (const m of cachedMessages) {
+      addUser(m.sender_username);
+      addUser(m.receiver_username);
+    }
+  }
+
+  cachedUsers = [...map.values()].sort((a, b) => a.username.localeCompare(b.username));
+}
+
+function getFollowersOf(u) {
+  const target = cleanUser(u);
+  return [...new Set(allFollowsRows.filter(r => r.following === target).map(r => r.follower))];
+}
+
+function getFollowingOf(u) {
+  const target = cleanUser(u);
+  return [...new Set(allFollowsRows.filter(r => r.follower === target).map(r => r.following))];
+}
+
+const iFollow = target => getFollowingOf(db.current).includes(cleanUser(target));
+
+async function toggleFollowRemote(targetUsername) {
+  if (busyFollow) return;
+  const me = cleanUser(db.current);
+  const target = cleanUser(targetUsername);
+  if (!me || !target || me === target) return;
+
+  busyFollow = true;
+  const already = iFollow(target);
+
+  if (already) {
+    allFollowsRows = allFollowsRows.filter(r => !(r.follower === me && r.following === target));
+  } else {
+    allFollowsRows = [...allFollowsRows, { follower: me, following: target }];
+  }
+  render();
+
+  try {
+    if (already) {
+      const { error } = await sb.from('follows').delete().eq('follower_username', me).eq('following_username', target);
+      if (error) throw error;
+    } else {
+      const { error } = await sb.from('follows').insert({ follower_username: me, following_username: target });
+      if (error) throw error;
+    }
+    syncAllData(true).then(() => render());
+  } catch (err) {
+    await syncAllData(true);
+    render();
+    alert('Could not update follow: ' + (err?.message || err));
+  } finally {
+    busyFollow = false;
+  }
+}
+
+function go(t) { tab = t; chatWith = null; viewedUser = null; render(); }
+function openUserProfile(u) { viewedUser = cleanUser(u); chatWith = null; tab = 'userView'; render(); }
+function avatar(name) { return `<div class="avatar">${esc((name || '?').slice(0, 1).toUpperCase())}</div>`; }
+
+function render() {
+  const me = db.current;
+  $('#headerRight').innerHTML = me ? `<span class="pill">@${esc(me)}</span>` : '';
+  if (!me) {
+    $('#nav').classList.add('hidden');
+    authPage();
+    return;
+  }
+  $('#nav').classList.remove('hidden');
+  $('#nav').innerHTML = ['home', 'message', 'search', 'profile']
+    .map(t => `<button class="${tab === t ? 'active' : ''}" onclick="go('${t}')">${{ home: '⌂ Home', message: '✉ Message', search: '⌕ Search', profile: '◉ Profile' }[t]}</button>`)
+    .join('');
+  ({
+    home: homePage,
+    message: messagePage,
+    search: searchPage,
+    profile: profilePage,
+    userView: userDetailPage,
+    diary: diaryPage,
+    dates: datesPage
+  }[tab] || homePage)();
+}
+
+function authMessage(message, type = 'notice') {
+  const box = $('#authmsg');
+  if (box) box.innerHTML = `<div class="notice ${type}">${esc(message)}</div>`;
+}
+
+async function login() {
+  if (!sb) { authMessage('Supabase client not initialized.', 'error'); return; }
+  const n = cleanUser($('#username')?.value);
+  const p = $('#pass')?.value || '';
+  if (!validUsername(n) || !p) { authMessage('Enter a valid username (3–24 chars) and password.', 'error'); return; }
+  authMessage('Signing in…', 'notice');
+
+  const { data, error } = await sb.rpc('together_login', { p_username: n, p_password: p });
+  if (error) { authMessage(`Login failed: ${error.message}`, 'error'); return; }
+  if (!data?.ok) { authMessage(data?.error || 'Incorrect username or password.', 'error'); return; }
+
+  const finalUser = cleanUser(data.username || n);
+  db.current = finalUser;
+  authBanner = '';
+  save();
+  tab = 'home';
+  chatWith = null;
+  viewedUser = null;
+  render();
+  startLiveMessageSync();
+  syncAllData(true).then(() => render());
+}
+
+async function signup() {
+  if (!sb) { authMessage('Supabase client not initialized.', 'error'); return; }
+  const n = cleanUser($('#username')?.value);
+  const p = $('#pass')?.value || '';
+  const q = 'What is your favorite food?';
+  const a = ($('#securityAnswer')?.value || '').trim();
+
+  if (!validUsername(n)) { authMessage('Username must be 3–24 characters (letters, numbers, dot, underscore).', 'error'); return; }
+  if (p.length < 6) { authMessage('Password must be at least 6 characters.', 'error'); return; }
+  if (a.length < 2) { authMessage('Enter an answer for the security question.', 'error'); return; }
+
+  authMessage('Creating account…', 'notice');
+
+  const { data, error } = await sb.rpc('together_signup', {
+    p_username: n,
+    p_password: p,
+    p_question: q,
+    p_answer: a
+  });
+  if (error) { authMessage(`Signup failed: ${error.message}`, 'error'); return; }
+  if (!data?.ok) { authMessage(data?.error || 'Could not create account.', 'error'); return; }
+
+  const finalUser = cleanUser(data.username || n);
+  db.current = finalUser;
+  authBanner = '';
+  save();
+  tab = 'home';
+  render();
+  startLiveMessageSync();
+  syncAllData(true).then(() => render());
+}
+
+function authPage() {
+  $('#main').innerHTML = `<section class="auth">
+    ${authBanner ? `<div class="notice success">${esc(authBanner)}</div>` : ''}
+    <h2>Welcome to Together 💙💗</h2>
+    <p>Login with your username and password.</p>
+    <label>Username</label><input id="username" placeholder="e.g. a" maxlength="24" autocomplete="username" onkeydown="if(event.key==='Enter')login()">
+    <label>Password</label><input id="pass" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+    <div class="row" style="margin-top:14px">
+      <button class="btn" onclick="login()">Login</button>
+      <button class="btn secondary" onclick="showSignup()">Create account</button>
+    </div>
+    <p><span class="link" onclick="forgot()">Forgot Password?</span></p>
+    <div id="authmsg"></div>
+  </section>`;
+}
+
+function showSignup() {
+  $('#main').innerHTML = `<section class="auth">
+    <h2>Create account 💙</h2>
+    <p>Choose a username, password and answer the security question.</p>
+    <label>Username</label><input id="username" maxlength="24" placeholder="3–24 characters" autocomplete="username">
+    <label>Password</label><input id="pass" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="new-password">
+    <label>Security question</label><div class="notice">What is your favorite food?</div>
+    <label>Answer</label><input id="securityAnswer" maxlength="120" placeholder="Your answer" autocomplete="off">
+    <button class="btn" style="width:100%;margin-top:14px" onclick="signup()">Create account</button>
+    <p><span class="link" onclick="render()">Back to login</span></p>
+    <div id="authmsg"></div>
+  </section>`;
+}
+
+function forgot() {
+  $('#main').innerHTML = `<section class="auth">
+    <h2>Forgot Password?</h2>
+    <p>Enter your Together username to find your security question.</p>
+    <label>Username</label><input id="recoverUsername" maxlength="24" placeholder="Your username">
+    <button class="btn" style="width:100%;margin-top:12px" onclick="getRecoveryQuestion()">Continue</button>
+    <p><span class="link" onclick="render()">Back to login</span></p>
+    <div id="authmsg"></div>
+  </section>`;
+}
+
+async function getRecoveryQuestion() {
+  const n = cleanUser($('#recoverUsername')?.value);
+  if (!validUsername(n)) { authMessage('Enter a valid username.', 'error'); return; }
+  const { data, error } = await sb.rpc('together_get_question', { p_username: n });
+  if (error || !data?.ok || !data?.question) {
+    authMessage(data?.error || error?.message || 'No recovery question found for this username.', 'error');
+    return;
+  }
+  $('#main').innerHTML = `<section class="auth">
+    <h2>Verify your account</h2>
+    <div class="notice">${esc(data.question)}</div>
+    <label>Your answer</label><input id="recoveryAnswer" placeholder="Enter your answer" autocomplete="off">
+    <label>New password</label><input id="newPassword" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="new-password">
+    <label>Confirm new password</label><input id="confirmPassword" type="password" minlength="6" placeholder="Repeat new password" autocomplete="new-password">
+    <button class="btn" style="width:100%;margin-top:12px" onclick="resetWithSecurityAnswer('${esc(n)}')">Verify & set new password</button>
+    <div id="authmsg"></div>
+    <p><span class="link" onclick="render()">Back to login</span></p>
+  </section>`;
+}
+
+async function resetWithSecurityAnswer(n) {
+  const answer = ($('#recoveryAnswer')?.value || '').trim();
+  const p = $('#newPassword')?.value || '';
+  const c = $('#confirmPassword')?.value || '';
+  if (answer.length < 2) { authMessage('Enter your security answer.', 'error'); return; }
+  if (p.length < 6) { authMessage('Password must be at least 6 characters.', 'error'); return; }
+  if (p !== c) { authMessage('Passwords do not match.', 'error'); return; }
+  const { data, error } = await sb.rpc('together_reset_password', {
+    p_username: n,
+    p_answer: answer,
+    p_new_password: p
+  });
+  if (error || !data?.ok) { authMessage(data?.error || error?.message || 'Could not reset password.', 'error'); return; }
+  authBanner = 'Password updated successfully. Please log in with your new password.';
+  render();
+}
+
+function renderAccountTile(u, badgeText = '') {
+  const me = cleanUser(db.current);
+  const uname = cleanUser(u.username);
+  const dname = u.display_name || uname;
+  const isMe = uname === me;
+  const isF = iFollow(uname);
+  const followersCnt = getFollowersOf(uname).length;
+  const followingCnt = getFollowingOf(uname).length;
+
+  return `<div class="card">
+    <div class="user">
+      ${avatar(dname)}
+      <div style="flex:1">
+        <h3 onclick="openUserProfile('${esc(uname)}')">${esc(dname)} ${badgeText ? `<span class="tag">${esc(badgeText)}</span>` : ''}</h3>
+        <small onclick="openUserProfile('${esc(uname)}')" style="cursor:pointer">@${esc(uname)} · ${followersCnt} followers · ${followingCnt} following</small>
+      </div>
+      <button class="btn ghost" onclick="openUserProfile('${esc(uname)}')">Profile</button>
+      ${!isMe ? `<button class="btn ${isF ? 'secondary' : ''}" onclick="toggleFollowRemote('${esc(uname)}')">${isF ? 'Following' : 'Follow'}</button>` : ''}
+      ${!isMe ? `<button class="btn secondary" onclick="openChat('${esc(uname)}')">Message</button>` : ''}
+    </div>
+    <p>${esc(u.bio || '')}</p>
+  </div>`;
+}
+
+function homePage() {
+  const me = cleanUser(db.current);
+  if (!me) { render(); return; }
+  const others = cachedUsers.filter(u => u.username !== me);
+  const suggest = others.filter(u => !iFollow(u.username)).slice(0, 6);
+  const mood = db.moods[me] || '';
+
+  $('#main').innerHTML = `<div class="pageTitle"><div><h2>Hi, @${esc(me)} 👋</h2><div class="sub">Instant messaging, follow & search</div></div><button class="btn ghost" onclick="syncAllData(true).then(()=>render())">↻ Sync</button></div>
+  <div class="grid">
+    <div class="card"><h3>💭 Daily Question</h3><p>What little thing made your day better?</p><textarea id="answer" rows="2" placeholder="Your answer…">${esc(db.answers[me] || '')}</textarea><button class="btn" style="margin-top:9px" onclick="saveAnswer()">Save answer</button></div>
+    <div class="card"><h3>🌈 Mood check-in</h3><div class="moods">${['😊', '😌', '😔', '🤩', '😴'].map(x => `<button class="${mood === x ? 'selected' : ''}" onclick="setMood('${x}')">${x}</button>`).join('')}</div><p>${mood ? `Today: ${mood}` : 'Choose a mood for today'}</p></div>
+  </div>
+  <h3 style="margin:22px 0 12px">People you may know</h3>
+  <div class="grid">${suggest.map(u => renderAccountTile(u, 'Suggested')).join('') || '<div class="empty card">No other accounts yet.</div>'}</div>
+  <h3 style="margin:22px 0 12px">Quick access</h3>
+  <div class="grid">
+    <div class="card feature" onclick="go('diary')" style="cursor:pointer"><span class="emoji">📝</span><div><h3>Diary</h3><p>Write and save private notes</p><button class="btn secondary" onclick="event.stopPropagation();go('diary')">Open Diary</button></div></div>
+    <div class="card feature" onclick="go('dates')" style="cursor:pointer"><span class="emoji">🗓️</span><div><h3>Important dates</h3><p>Save birthdays and events</p><button class="btn secondary" onclick="event.stopPropagation();go('dates')">Open dates</button></div></div>
+  </div>`;
+}
+
+function saveAnswer() {
+  const me = db.current; if (!me) return;
+  db.answers[me] = $('#answer').value;
+  save();
+  const card = $('#answer').closest('.card');
+  let n = card.querySelector('.saveNotice');
+  if (!n) { n = document.createElement('div'); n.className = 'notice success saveNotice'; card.appendChild(n); }
+  n.textContent = '✓ Answer saved!';
+}
+function setMood(x) { const me = db.current; if (!me) return; db.moods[me] = x; save(); render(); }
+
+function diaryPage() {
+  const me = db.current; if (!me) return;
+  const entries = db.diaries[me] || [];
+  $('#main').innerHTML = `<div class="pageTitle"><h2>📝 My Diary</h2><button class="btn ghost" onclick="go('home')">← Home</button></div>
+  <div class="card"><label>Today's note</label><textarea id="diaryText" rows=5 placeholder="Write your thoughts here…"></textarea><button class="btn" style="margin-top:10px" onclick="saveDiary()">Save diary entry</button><div id="diaryNotice"></div></div>
+  <h3 style="margin-top:18px">Saved entries</h3>
+  <div class="list">${entries.slice().reverse().map((e, i) => `<div class="card"><small>${esc(e.date)}</small><p style="white-space:pre-wrap;color:var(--ink)">${esc(e.text)}</p><button class="btn danger" onclick="deleteDiary(${entries.length - 1 - i})">Delete</button></div>`).join('') || '<div class="empty card">No diary entries saved yet.</div>'}</div>`;
+}
+function saveDiary() {
+  const me = db.current; if (!me) return;
+  const t = ($('#diaryText')?.value || '').trim();
+  if (!t) { $('#diaryNotice').innerHTML = '<div class="notice error">Write something before saving.</div>'; return; }
+  db.diaries[me] = db.diaries[me] || [];
+  db.diaries[me].push({ date: new Date().toLocaleString(), text: t });
+  save(); diaryPage();
+  $('#diaryNotice').innerHTML = '<div class="notice success">✓ Diary entry saved successfully!</div>';
+}
+function deleteDiary(i) { const me = db.current; if (!me) return; if (confirm('Delete this diary entry?')) { db.diaries[me].splice(i, 1); save(); diaryPage(); } }
+
+function datesPage() {
+  const me = db.current; if (!me) return;
+  const arr = db.importantDates[me] || [];
+  const sorted = arr.map((e, idx) => ({ ...e, _idx: idx })).sort((a, b) => a.date.localeCompare(b.date));
+  $('#main').innerHTML = `<div class="pageTitle"><h2>🗓️ Important dates</h2><button class="btn ghost" onclick="go('home')">← Home</button></div>
+  <div class="card"><label>Event name</label><input id="dateName" placeholder="Birthday, anniversary, exam…"><label>Date</label><input id="dateValue" type="date"><label>Note (optional)</label><textarea id="dateNote" rows=2 placeholder="Add a note"></textarea><button class="btn" style="margin-top:10px" onclick="saveDate()">Save important date</button><div id="dateNotice"></div></div>
+  <h3 style="margin-top:18px">Saved dates</h3>
+  <div class="list">${sorted.map(e => `<div class="card"><h3>${esc(e.name)}</h3><b>${esc(e.date)}</b>${e.note ? `<p>${esc(e.note)}</p>` : ''}<button class="btn danger" onclick="deleteDate(${e._idx})">Delete</button></div>`).join('') || '<div class="empty card">No important dates yet.</div>'}</div>`;
+}
+function saveDate() {
+  const me = db.current; if (!me) return;
+  const name = ($('#dateName')?.value || '').trim(), date = $('#dateValue')?.value || '', note = ($('#dateNote')?.value || '').trim();
+  if (!name || !date) { $('#dateNotice').innerHTML = '<div class="notice error">Enter event name and date.</div>'; return; }
+  db.importantDates[me] = db.importantDates[me] || [];
+  db.importantDates[me].push({ name, date, note });
+  save(); datesPage();
+  $('#dateNotice').innerHTML = '<div class="notice success">✓ Important date saved!</div>';
+}
+function deleteDate(i) { const me = db.current; if (!me) return; if (confirm('Delete this date?')) { db.importantDates[me].splice(i, 1); save(); datesPage(); } }
+
+function searchPage() {
+  const me = cleanUser(db.current);
+  if (!me) return;
+  const q = searchTerm.trim().replace(/^@/, '').toLowerCase();
+  const others = cachedUsers.filter(u => u.username !== me);
+
+  const startsMatches = q ? others.filter(u => u.username.startsWith(q) || (u.display_name || '').toLowerCase().startsWith(q)) : [];
+  const containsMatches = q ? others.filter(u => !startsMatches.includes(u) && (u.username.includes(q) || (u.display_name || '').toLowerCase().includes(q))) : [];
+  const directMatches = [...startsMatches, ...containsMatches];
+  const related = q ? others.filter(u => !directMatches.includes(u)) : others;
+
+  $('#main').innerHTML = `<div class="pageTitle"><h2>Search</h2><button class="btn ghost" onclick="syncAllData(true).then(()=>render())">↻ Refresh</button></div>
+    <input id="search" placeholder="Search username…" value="${esc(searchTerm)}" oninput="searchTerm=this.value;searchPage()">
+    ${q ? `
+      <h3 style="margin:16px 0 10px">Matching accounts (${directMatches.length})</h3>
+      <div class="list">${directMatches.map(u => renderAccountTile(u, 'Match')).join('') || '<div class="empty card">No account matches "' + esc(q) + '".</div>'}</div>
+      <h3 style="margin:18px 0 10px">Other accounts (${related.length})</h3>
+      <div class="list">${related.map(u => renderAccountTile(u, '')).join('') || '<div class="empty card">No other accounts.</div>'}</div>
+    ` : `
+      <h3 style="margin:16px 0 10px">All accounts (${related.length})</h3>
+      <div class="list">${related.map(u => renderAccountTile(u, '')).join('') || '<div class="empty card">No accounts found.</div>'}</div>
+    `}`;
+
+  const inp = $('#search'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+}
+
+function userDetailPage() {
+  const me = cleanUser(db.current);
+  const target = cleanUser(viewedUser);
+  if (!me || !target) { go('search'); return; }
+
+  const prof = cachedUsers.find(u => u.username === target);
+  const bio = prof?.bio || '';
+  const followers = getFollowersOf(target);
+  const following = getFollowingOf(target);
+  const isMe = target === me;
+  const isF = iFollow(target);
+
+  $('#main').innerHTML = `
+    <div class="pageTitle">
+      <button class="btn ghost" onclick="go('search')">← Back</button>
+      <h2>@${esc(target)}</h2>
+      <span></span>
+    </div>
+    <div class="card profileHero">
+      ${avatar(target)}
+      <h2>@${esc(target)}</h2>
+      <p>${esc(bio || 'No bio yet')}</p>
+      <div class="stats" style="justify-content:center">
+        <button class="statBtn" onclick="document.getElementById('followersSec').scrollIntoView({behavior:'smooth'})"><b>${followers.length}</b> Followers</button>
+        <button class="statBtn" onclick="document.getElementById('followingSec').scrollIntoView({behavior:'smooth'})"><b>${following.length}</b> Following</button>
+      </div>
+      ${!isMe ? `
+        <div class="row" style="max-width:340px;margin:12px auto 0">
+          <button class="btn ${isF ? 'secondary' : ''}" onclick="toggleFollowRemote('${esc(target)}')">${isF ? 'Following' : 'Follow'}</button>
+          <button class="btn secondary" onclick="openChat('${esc(target)}')">Message</button>
+        </div>
+      ` : ''}
+    </div>
+
+    <h3 id="followersSec" style="margin-top:20px">Followers (${followers.length})</h3>
+    <div class="list">${followers.map(u => `<div class="card"><div class="user">${avatar(u)}<div style="flex:1"><h3 onclick="openUserProfile('${esc(u)}')">@${esc(u)}</h3><small>Follower</small></div><button class="btn ghost" onclick="openUserProfile('${esc(u)}')">View</button></div></div>`).join('') || '<div class="empty card">No followers yet.</div>'}</div>
+
+    <h3 id="followingSec" style="margin-top:20px">Following (${following.length})</h3>
+    <div class="list">${following.map(u => `<div class="card"><div class="user">${avatar(u)}<div style="flex:1"><h3 onclick="openUserProfile('${esc(u)}')">@${esc(u)}</h3><small>Following</small></div><button class="btn ghost" onclick="openUserProfile('${esc(u)}')">View</button></div></div>`).join('') || '<div class="empty card">Not following anyone yet.</div>'}</div>
+  `;
+}
+
+function messagePage() {
+  const me = cleanUser(db.current); if (!me) return;
+  if (chatWith) { chatScreen(); return; }
+
+  const q = searchTerm.trim().replace(/^@/, '').toLowerCase();
+  const others = cachedUsers.filter(u => u.username !== me);
+  const matched = q ? others.filter(u => u.username.includes(q) || (u.display_name || '').toLowerCase().includes(q)) : [];
+  const related = q ? others.filter(u => !matched.includes(u)) : others;
+
+  const grouped = {};
+  cachedMessages.forEach(m => {
+    const s = cleanUser(m.sender_username);
+    const r = cleanUser(m.receiver_username);
+    if (s !== me && r !== me) return;
+    const other = s === me ? r : s;
+    grouped[other] = { username: other, last: m.content, created_at: m.created_at };
+  });
+
+  $('#main').innerHTML = `<div class="pageTitle"><h2>Messages</h2><button class="btn ghost" onclick="pollMessagesFast();syncAllData(true).then(()=>render())">↻ Refresh</button></div>
+    <label>Search account</label>
+    <input id="msgSearch" placeholder="Search username…" value="${esc(searchTerm)}" oninput="searchTerm=this.value;messagePage()">
+    ${q ? `<h3>Matching accounts</h3><div class="list" style="margin:10px 0">${matched.map(u => renderAccountTile(u, 'Match')).join('') || '<div class="empty card">No match.</div>'}</div>` : ''}
+    <h3>Your chats</h3>
+    <div class="list" style="margin-bottom:14px">${Object.values(grouped).map(v => `<div class="chatrow" onclick="openChat('${esc(v.username)}')">${avatar(v.username)}<div class="details"><b>@${esc(v.username)}</b><small>${esc(v.last)}</small></div><span>›</span></div>`).join('') || '<div class="empty card">No chats yet. Follow an account and send a message.</div>'}</div>
+    <h3>People</h3>
+    <div class="list">${related.map(u => renderAccountTile(u, '')).join('') || '<div class="empty card">No accounts found.</div>'}</div>`;
+
+  const inp = $('#msgSearch'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+}
+
+function openChat(n) {
+  chatWith = cleanUser(n);
+  viewedUser = null;
+  chatScreen();
+  pollMessagesFast();
+}
+
+function chatScreen() {
+  const me = cleanUser(db.current);
+  const other = cleanUser(chatWith);
+  if (!me || !other) return;
+
+  const canSend = iFollow(other);
+  const convo = cachedMessages.filter(m => {
+    const s = cleanUser(m.sender_username);
+    const r = cleanUser(m.receiver_username);
+    return (s === me && r === other) || (s === other && r === me);
+  });
+
+  $('#main').innerHTML = `<div class="chatview">
+    <div class="chathead">
+      <button class="btn ghost" onclick="chatWith=null;go('message')">←</button>
+      ${avatar(other)}
+      <div style="flex:1" onclick="openUserProfile('${esc(other)}')">
+        <b style="cursor:pointer">@${esc(other)}</b>
+        <div class="sub">${canSend ? 'You follow @' + esc(other) + ' · Instant chat' : 'Follow @' + esc(other) + ' to send messages'}</div>
+      </div>
+      <button class="btn ${canSend ? 'secondary' : ''}" onclick="toggleFollowRemote('${esc(other)}')">${canSend ? 'Following' : 'Follow'}</button>
+    </div>
+    <div class="msgs" id="msgs">
+      ${!canSend ? `<div class="notice">Follow @${esc(other)} first to send messages.</div>` : ''}
+      ${convo.map(m => `<div class="bubble ${cleanUser(m.sender_username) === me ? 'mine' : 'theirs'}">${esc(m.content)}</div>`).join('') || '<div class="empty">No messages yet</div>'}
+    </div>
+    <div class="sendbar">
+      <input id="msgInput" placeholder="${canSend ? 'Write a message…' : `Follow @${esc(other)} to send message`}" ${canSend ? '' : 'disabled'} onkeydown="if(event.key==='Enter')sendMsg()">
+      <button class="btn" onclick="sendMsg()" ${canSend ? '' : 'disabled'}>Send</button>
+    </div>
+  </div>`;
+  const box = $('#msgs');
+  if (box) box.scrollTop = box.scrollHeight;
+  const inp = $('#msgInput');
+  if (inp && !inp.disabled) inp.focus();
+}
+
+async function sendMsg() {
+  const me = cleanUser(db.current);
+  const other = cleanUser(chatWith);
+  if (!me || !other) return;
+  if (!iFollow(other)) {
+    alert(`Follow @${other} first before sending a message.`);
+    return;
+  }
+  const inp = $('#msgInput');
+  const content = (inp?.value || '').trim();
+  if (!content) return;
+
+  if (inp) inp.value = '';
+  const tempId = 'temp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+  const tempMsg = {
+    id: tempId,
+    sender_username: me,
+    receiver_username: other,
+    content,
+    created_at: new Date().toISOString()
+  };
+  cachedMessages = [...cachedMessages, tempMsg];
+  appendChatBubblesOnly();
+  if (inp) inp.focus();
+
+  const { data: inserted, error } = await sb
+    .from('messages')
+    .insert({ sender_username: me, receiver_username: other, content })
+    .select('id,sender_username,receiver_username,content,created_at')
+    .single();
+
+  if (error) {
+    cachedMessages = cachedMessages.filter(m => m.id !== tempId);
+    appendChatBubblesOnly();
+    alert('Message could not be sent: ' + error.message);
+    return;
+  }
+
+  if (inserted) {
+    cachedMessages = cachedMessages.map(m => m.id === tempId ? normalizeMsg(inserted) : m);
+    appendChatBubblesOnly();
+  }
+}
+
+function profilePage() {
+  const me = cleanUser(db.current); if (!me) { render(); return; }
+  const prof = cachedUsers.find(u => u.username === me);
+  const bio = prof?.bio || '';
+  const followersList = getFollowersOf(me);
+  const followingList = getFollowingOf(me);
+
+  $('#main').innerHTML = `<div class="card profileHero">
+    ${avatar(me)}
+    <h2>@${esc(me)}</h2>
+    <p>${esc(bio || 'Add a bio to your profile')}</p>
+    <div class="stats" style="justify-content:center">
+      <span><b>${followersList.length}</b> Followers</span>
+      <span><b>${followingList.length}</b> Following</span>
+    </div>
+    <div class="row" style="max-width:480px;margin:10px auto">
+      <button class="btn ghost" onclick="openBioEditor('${esc(bio)}')">Edit bio</button>
+      <button class="btn secondary" onclick="openUsernameEditor()">Change username</button>
+    </div>
+    <div id="profileActionBox"></div>
+    <button class="btn danger" style="margin:12px 0 0" onclick="logout()">Logout</button>
+  </div>
+
+  <h3 style="margin-top:20px">Followers (${followersList.length})</h3>
+  <div class="list">${followersList.map(u => `<div class="card"><div class="user">${avatar(u)}<div style="flex:1"><h3 onclick="openUserProfile('${esc(u)}')">@${esc(u)}</h3><small>Follows you</small></div><button class="btn ${iFollow(u) ? 'secondary' : ''}" onclick="toggleFollowRemote('${esc(u)}')">${iFollow(u) ? 'Following' : 'Follow back'}</button><button class="btn secondary" onclick="openChat('${esc(u)}')">Message</button></div></div>`).join('') || '<div class="empty card">No followers yet.</div>'}</div>
+
+  <h3 style="margin-top:20px">Following (${followingList.length})</h3>
+  <div class="list">${followingList.map(u => `<div class="card"><div class="user">${avatar(u)}<div style="flex:1"><h3 onclick="openUserProfile('${esc(u)}')">@${esc(u)}</h3><small>Following</small></div><button class="btn secondary" onclick="toggleFollowRemote('${esc(u)}')">Unfollow</button><button class="btn" onclick="openChat('${esc(u)}')">Message</button></div></div>`).join('') || '<div class="empty card">Not following anyone yet.</div>'}</div>`;
+}
+
+function openUsernameEditor() {
+  const box = $('#profileActionBox');
+  if (!box) return;
+  box.innerHTML = `<div class="card" style="margin-top:12px;text-align:left;border:2px solid #dfe2ff">
+    <h3>Change username</h3>
+    <label>New username</label>
+    <input id="newUsernameInput" maxlength="24" placeholder="e.g. a_new" value="${esc(db.current)}">
+    <div id="usernameEditMsg"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" onclick="saveUsernameChange()">Save username</button>
+      <button class="btn ghost" onclick="$('#profileActionBox').innerHTML=''">Cancel</button>
+    </div>
+  </div>`;
+  $('#newUsernameInput').focus();
+}
+
+async function saveUsernameChange() {
+  const oldU = cleanUser(db.current);
+  const newU = cleanUser($('#newUsernameInput')?.value);
+  const msgEl = $('#usernameEditMsg');
+  if (!validUsername(newU)) {
+    if (msgEl) msgEl.innerHTML = '<div class="notice error">Username must be 3–24 chars (letters, numbers, dot, underscore).</div>';
+    return;
+  }
+  if (oldU === newU) { $('#profileActionBox').innerHTML = ''; return; }
+  if (msgEl) msgEl.innerHTML = '<div class="notice">Updating username…</div>';
+
+  const { data, error } = await sb.rpc('together_change_username', {
+    p_old_username: oldU,
+    p_new_username: newU
+  });
+  if (error || !data?.ok) {
+    if (msgEl) msgEl.innerHTML = `<div class="notice error">${esc(data?.error || error?.message || 'Could not change username.')}</div>`;
+    return;
+  }
+
+  db.current = cleanUser(data.username || newU);
+  save();
+  startLiveMessageSync();
+  await syncAllData(true);
+  render();
+}
+
+function openBioEditor(currentBio = '') {
+  const box = $('#profileActionBox');
+  if (!box) return;
+  box.innerHTML = `<div class="card" style="margin-top:12px;text-align:left;border:2px solid #dfe2ff">
+    <h3>Edit bio</h3>
+    <label>Your bio</label>
+    <textarea id="newBio" maxlength="180" rows="3">${esc(currentBio)}</textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" onclick="saveBioEdit()">Save bio</button>
+      <button class="btn ghost" onclick="$('#profileActionBox').innerHTML=''">Cancel</button>
+    </div>
+  </div>`;
+  $('#newBio').focus();
+}
+async function saveBioEdit() {
+  const b = ($('#newBio')?.value || '').trim().slice(0, 180);
+  await sb.from('profiles').update({ bio: b }).eq('username', cleanUser(db.current));
+  await syncAllData(true);
+  render();
+}
+
+function logout() {
+  stopLiveMessageSync();
+  db.current = null;
+  save();
+  tab = 'home';
+  chatWith = null;
+  viewedUser = null;
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
