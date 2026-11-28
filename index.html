@@ -15,7 +15,12 @@ label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,texta
 .btn{padding:10px 14px;border-radius:12px;font-weight:700;background:linear-gradient(100deg,var(--blue),var(--pink));color:white}.btn.secondary{background:#f1f2ff;color:#626bd7}.btn.ghost{background:#fff;border:1px solid var(--line);color:#646bd2}.btn.danger{background:#fff1f5;color:#cf5b87}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.link{color:#6872df;text-decoration:none;font-weight:700;font-size:13px;cursor:pointer}.notice{padding:11px;border-radius:12px;background:#f3f4ff;color:#626bd2;font-size:13px;margin:12px 0}.error{background:#fff0f4;color:#c24b78}.success{background:#effbf5;color:#29865d}.hidden{display:none!important}
 nav{display:flex;gap:5px;padding:10px;border-top:1px solid var(--line);background:#fff;position:sticky;bottom:0}nav button{flex:1;background:transparent;padding:10px 4px;border-radius:12px;color:#8b8fa8;font-weight:700;font-size:13px}nav button.active{background:#eef0ff;color:#6571df}
 .pageTitle{display:flex;justify-content:space-between;align-items:center;margin:4px 0 18px}.pageTitle h2{margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px}.user{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:white;font-weight:800;background:linear-gradient(135deg,#7180ef,#ef83b8);flex-shrink:0;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover;display:block}.user h3{margin:0;font-size:15px;cursor:pointer}.user small{color:var(--muted)}.user .btn{padding:8px 12px;font-size:12px}.card p{font-size:13px;color:var(--muted);line-height:1.5}.stats{display:flex;gap:18px;color:var(--muted);font-size:13px;margin:12px 0}.stats b{color:var(--ink)}.statBtn{background:#f7f8ff;border:1px solid var(--line);padding:6px 12px;border-radius:10px;color:var(--muted);transition:0.15s}.statBtn:hover{background:#eef0ff;color:var(--ink)}.statBtn.activeStat{background:#eef0ff;border-color:#737de8;color:#5866d9}
-.list{display:flex;flex-direction:column;gap:10px}.chatrow{padding:12px;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:0.15s}.chatrow:hover{background:#fafaff}.chatrow.unread{background:#f5f6ff;border-color:#c6cdfc}.chatrow .details{flex:1;min-width:0}.chatrow .details b{display:flex;align-items:center;gap:6px}.chatrow .details small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.chatrow.unread .details small{color:var(--ink);font-weight:700}.newBadge{font-size:11px;padding:2px 8px;border-radius:999px;background:linear-gradient(100deg,var(--blue),var(--pink));color:#fff;font-weight:700;white-space:nowrap}.chatview{display:flex;flex-direction:column;height:440px;border:1px solid var(--line);border-radius:18px;overflow:hidden}.chathead{padding:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.msgs{padding:14px;overflow:auto;flex:1;background:#fafaff;display:flex;flex-direction:column;gap:9px}.bubble{max-width:75%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.4}.bubble.mine{align-self:flex-end;background:#e8ebff;border-bottom-right-radius:5px}.bubble.theirs{align-self:flex-start;background:#ffeaf4;border-bottom-left-radius:5px}.sendbar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.sendbar input{flex:1}.empty{text-align:center;padding:34px 12px;color:var(--muted)}.moods{display:flex;gap:8px;flex-wrap:wrap}.moods button{background:#f6f4ff;border:1px solid var(--line);border-radius:12px;padding:10px}.moods button.selected{border-color:#737de8;background:#eef0ff}.feature{display:flex;gap:10px;align-items:center}.feature .emoji{font-size:25px}.feature h3{margin:0;font-size:14px}.feature p{margin:4px 0 0}.profileHero{text-align:center;padding:22px}.profileHero .avatar{margin:auto;width:82px;height:82px;font-size:24px}.profileHero h2{margin:10px 0 3px}.footnote{font-size:12px;color:var(--muted);text-align:center;margin:12px}.tag{font-size:11px;padding:3px 8px;border-radius:999px;background:#f3f4ff;color:#626bd7;font-weight:700;display:inline-block;margin-left:6px}
+.list{display:flex;flex-direction:column;gap:10px}.chatrow{padding:12px;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:0.15s;user-select:none;-webkit-user-select:none}.chatrow:hover{background:#fafaff}.chatrow.unread{background:#f5f6ff;border-color:#c6cdfc}.chatrow.pressing,.bubble.pressing{transform:scale(0.98);opacity:0.85;transition:0.15s}.chatrow .details{flex:1;min-width:0}.chatrow .details b{display:flex;align-items:center;gap:6px}.chatrow .details small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.chatrow.unread .details small{color:var(--ink);font-weight:700}.newBadge{font-size:11px;padding:2px 8px;border-radius:999px;background:linear-gradient(100deg,var(--blue),var(--pink));color:#fff;font-weight:700;white-space:nowrap}.chatview{display:flex;flex-direction:column;height:440px;border:1px solid var(--line);border-radius:18px;overflow:hidden}.chathead{padding:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.msgs{padding:14px;overflow:auto;flex:1;background:#fafaff;display:flex;flex-direction:column;gap:9px}.bubble{max-width:75%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.4;user-select:none;-webkit-user-select:none;cursor:pointer;position:relative}.bubble.mine{align-self:flex-end;background:#e8ebff;border-bottom-right-radius:5px}.bubble.theirs{align-self:flex-start;background:#ffeaf4;border-bottom-left-radius:5px}.editedTag{font-size:10px;color:var(--muted);display:block;margin-top:3px;text-align:right}.sendbar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);align-items:center}.sendbar input{flex:1}.editingBanner{padding:7px 12px;background:#eef0ff;color:#5866d9;font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line)}.empty{text-align:center;padding:34px 12px;color:var(--muted)}.moods{display:flex;gap:8px;flex-wrap:wrap}.moods button{background:#f6f4ff;border:1px solid var(--line);border-radius:12px;padding:10px}.moods button.selected{border-color:#737de8;background:#eef0ff}.feature{display:flex;gap:10px;align-items:center}.feature .emoji{font-size:25px}.feature h3{margin:0;font-size:14px}.feature p{margin:4px 0 0}.profileHero{text-align:center;padding:22px}.profileHero .avatar{margin:auto;width:82px;height:82px;font-size:24px}.profileHero h2{margin:10px 0 3px}.footnote{font-size:12px;color:var(--muted);text-align:center;margin:12px}.tag{font-size:11px;padding:3px 8px;border-radius:999px;background:#f3f4ff;color:#626bd7;font-weight:700;display:inline-block;margin-left:6px}
+.actionModalBackdrop{position:fixed;inset:0;background:#191e3a66;display:grid;place-items:center;z-index:9999;padding:16px}
+.actionModal{background:#fff;border-radius:20px;padding:18px;width:100%;max-width:320px;box-shadow:0 20px 50px #1e244833;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.actionModal h4{margin:0 0 4px;font-size:15px;color:var(--ink)}
+.actionModal p{margin:0 0 8px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actionModal button{width:100%;text-align:center;padding:11px;border-radius:12px;font-weight:700;font-size:14px}
 @media(max-width:640px){.wrap{margin:0;padding:0}.shell{border-radius:0;min-height:100vh}.grid{grid-template-columns:1fr}.top{padding:15px}.main{padding:14px}.auth{margin:10px auto;padding:20px}.pageTitle h2{font-size:21px}.chatview{height:calc(100vh - 220px);min-height:350px}}
 </style>
 </head>
@@ -28,6 +33,8 @@ nav{display:flex;gap:5px;padding:10px;border-top:1px solid var(--line);backgroun
   <main id="main"><section class="auth"><h2>Loading Together…</h2><p>Please wait while the app starts.</p></section></main>
   <nav id="nav" class="hidden"></nav>
 </div><div class="footnote">Together · Sub-1s messaging, follow & search</div></div>
+
+<div id="actionModalRoot"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -50,7 +57,7 @@ const key = 'togetherPrototype_v11';
 let db = null;
 try { db = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { db = null; }
 if (!db || typeof db !== 'object') {
-  db = { moods: {}, answers: {}, diaries: {}, importantDates: {}, photos: {}, seenChats: {}, current: null };
+  db = { moods: {}, answers: {}, diaries: {}, importantDates: {}, photos: {}, seenChats: {}, hiddenChats: {}, hiddenMsgs: {}, editedMsgs: {}, current: null };
 }
 db.moods = db.moods || {};
 db.answers = db.answers || {};
@@ -58,6 +65,9 @@ db.diaries = db.diaries || {};
 db.importantDates = db.importantDates || {};
 db.photos = db.photos || {};
 db.seenChats = db.seenChats || {};
+db.hiddenChats = db.hiddenChats || {};
+db.hiddenMsgs = db.hiddenMsgs || {};
+db.editedMsgs = db.editedMsgs || {};
 db.current = null;
 
 function save() {
@@ -66,13 +76,177 @@ function save() {
 save();
 
 let tab = 'home', chatWith = null, viewedUser = null, searchTerm = '', authBanner = '';
-let profileFollowTab = null; // null | 'followers' | 'following'
-let userViewFollowTab = null; // null | 'followers' | 'following'
+let profileFollowTab = null;
+let userViewFollowTab = null;
 let allFollowsRows = [];
 let cachedUsers = [];
 let cachedMessages = [];
 let busyFollow = false;
 let msgChannel = null;
+let editingMsgId = null;
+
+// --- 3-Second Long Press Logic ---
+let pressTimer = null;
+let didLongPress = false;
+
+function startHold(el, callback) {
+  cancelHold();
+  didLongPress = false;
+  if (el) el.classList.add('pressing');
+  pressTimer = setTimeout(() => {
+    didLongPress = true;
+    if (el) el.classList.remove('pressing');
+    if (navigator.vibrate) { try { navigator.vibrate(40); } catch (e) {} }
+    callback();
+  }, 3000);
+}
+
+function cancelHold(el) {
+  if (pressTimer) {
+    clearTimeout(pressTimer);
+    pressTimer = null;
+  }
+  document.querySelectorAll('.pressing').forEach(node => node.classList.remove('pressing'));
+}
+
+function closeActionModal() {
+  const root = $('#actionModalRoot');
+  if (root) root.innerHTML = '';
+}
+
+function openChatHoldMenu(otherUser) {
+  const other = cleanUser(otherUser);
+  const root = $('#actionModalRoot');
+  if (!root) return;
+  root.innerHTML = `
+    <div class="actionModalBackdrop" onclick="if(event.target===this)closeActionModal()">
+      <div class="actionModal">
+        <h4>Chat with @${esc(other)}</h4>
+        <p>Select an option</p>
+        <button class="btn danger" onclick="deleteEntireChat('${esc(other)}')">🗑 Delete Chat</button>
+        <button class="btn ghost" onclick="closeActionModal()">Cancel</button>
+      </div>
+    </div>
+  `;
+}
+
+function openMessageHoldMenu(msgId) {
+  const m = cachedMessages.find(x => String(x.id) === String(msgId));
+  if (!m) return;
+  const me = cleanUser(db.current);
+  const isMine = cleanUser(m.sender_username) === me;
+  const displayContent = getMsgDisplayContent(m);
+  const root = $('#actionModalRoot');
+  if (!root) return;
+
+  root.innerHTML = `
+    <div class="actionModalBackdrop" onclick="if(event.target===this)closeActionModal()">
+      <div class="actionModal">
+        <h4>Message options</h4>
+        <p>${esc(displayContent)}</p>
+        ${isMine ? `
+          <button class="btn secondary" onclick="startEditMessage('${esc(m.id)}')">✏️ Edit</button>
+          <button class="btn danger" onclick="unsendMessage('${esc(m.id)}')">↩️ Unsend</button>
+        ` : `
+          <button class="btn danger" onclick="deleteMessageForMe('${esc(m.id)}')">🗑 Delete</button>
+        `}
+        <button class="btn ghost" onclick="closeActionModal()">Cancel</button>
+      </div>
+    </div>
+  `;
+}
+
+async function deleteEntireChat(otherUser) {
+  closeActionModal();
+  const me = cleanUser(db.current);
+  const other = cleanUser(otherUser);
+  if (!me || !other) return;
+
+  db.hiddenChats[me] = db.hiddenChats[me] || {};
+  db.hiddenChats[me][other] = new Date().toISOString();
+  save();
+
+  cachedMessages = cachedMessages.filter(m => {
+    const s = cleanUser(m.sender_username);
+    const r = cleanUser(m.receiver_username);
+    return !((s === me && r === other) || (s === other && r === me));
+  });
+
+  if (sb) {
+    try {
+      await sb.from('messages').delete().eq('sender_username', me).eq('receiver_username', other);
+    } catch (e) {}
+  }
+
+  if (chatWith === other) chatWith = null;
+  messagePage();
+}
+
+async function unsendMessage(msgId) {
+  closeActionModal();
+  const me = cleanUser(db.current);
+  const idStr = String(msgId);
+  const targetMsg = cachedMessages.find(m => String(m.id) === idStr);
+  if (!targetMsg || cleanUser(targetMsg.sender_username) !== me) return;
+
+  if (editingMsgId === idStr) cancelEditMessage();
+
+  db.hiddenMsgs[me] = db.hiddenMsgs[me] || {};
+  db.hiddenMsgs[me][idStr] = true;
+  save();
+
+  cachedMessages = cachedMessages.filter(m => String(m.id) !== idStr);
+  appendChatBubblesOnly();
+
+  if (sb && !idStr.startsWith('temp-')) {
+    try {
+      await sb.from('messages').delete().eq('id', targetMsg.id).eq('sender_username', me);
+    } catch (e) {}
+  }
+}
+
+function deleteMessageForMe(msgId) {
+  closeActionModal();
+  const me = cleanUser(db.current);
+  const idStr = String(msgId);
+  db.hiddenMsgs[me] = db.hiddenMsgs[me] || {};
+  db.hiddenMsgs[me][idStr] = true;
+  save();
+
+  cachedMessages = cachedMessages.filter(m => String(m.id) !== idStr);
+  appendChatBubblesOnly();
+}
+
+function startEditMessage(msgId) {
+  closeActionModal();
+  const me = cleanUser(db.current);
+  const idStr = String(msgId);
+  const m = cachedMessages.find(x => String(x.id) === idStr);
+  if (!m || cleanUser(m.sender_username) !== me) return;
+
+  editingMsgId = idStr;
+  chatScreen();
+  const inp = $('#msgInput');
+  if (inp) {
+    inp.value = getMsgDisplayContent(m);
+    inp.focus();
+    inp.setSelectionRange(inp.value.length, inp.value.length);
+  }
+}
+
+function cancelEditMessage() {
+  editingMsgId = null;
+  chatScreen();
+}
+
+function getMsgDisplayContent(m) {
+  const edited = db.editedMsgs?.[String(m.id)];
+  return edited !== undefined ? edited : String(m.content ?? '');
+}
+
+function isMsgEdited(m) {
+  return db.editedMsgs?.[String(m.id)] !== undefined || m._edited === true;
+}
 
 const validUsername = n => /^[a-z0-9_.]{3,24}$/.test(n);
 const cleanUser = n => String(n || '').trim().replace(/^@/, '').toLowerCase();
@@ -122,13 +296,30 @@ function isChatUnseen(otherUser, latestMsg) {
 }
 
 function normalizeMsg(m) {
+  let rawContent = String(m.content ?? '');
+  let editedFlag = false;
+  if (rawContent.endsWith(' [edited]')) {
+    rawContent = rawContent.slice(0, -9);
+    editedFlag = true;
+  }
   return {
     id: String(m.id ?? ('m-' + Math.random())),
     sender_username: cleanUser(m.sender_username),
     receiver_username: cleanUser(m.receiver_username),
-    content: String(m.content ?? ''),
+    content: rawContent,
+    _edited: editedFlag,
     created_at: m.created_at || new Date().toISOString()
   };
+}
+
+function isMessageVisibleForMe(nm) {
+  const me = cleanUser(db.current);
+  if (!me) return false;
+  if (db.hiddenMsgs?.[me]?.[String(nm.id)]) return false;
+  const other = nm.sender_username === me ? nm.receiver_username : nm.sender_username;
+  const deletedAt = db.hiddenChats?.[me]?.[other];
+  if (deletedAt && String(nm.created_at) <= String(deletedAt)) return false;
+  return true;
 }
 
 function mergeMessages(incomingList) {
@@ -138,7 +329,12 @@ function mergeMessages(incomingList) {
   for (const raw of (incomingList || [])) {
     const nm = normalizeMsg(raw);
     if (!nm.sender_username || !nm.receiver_username || !nm.content) continue;
-    if (!map.has(nm.id)) {
+    if (!isMessageVisibleForMe(nm)) continue;
+    const existing = map.get(nm.id);
+    if (!existing) {
+      map.set(nm.id, nm);
+      changed = true;
+    } else if (existing.content !== nm.content || existing._edited !== nm._edited) {
       map.set(nm.id, nm);
       changed = true;
     }
@@ -160,8 +356,13 @@ async function pollMessagesFast() {
     .limit(300);
 
   if (!error && Array.isArray(data)) {
+    const remoteIds = new Set(data.map(r => String(r.id)));
+    const beforeLen = cachedMessages.length;
+    cachedMessages = cachedMessages.filter(m => String(m.id).startsWith('temp-') || remoteIds.has(String(m.id)));
+    const removed = cachedMessages.length !== beforeLen;
     const changed = mergeMessages(data);
-    if (changed) {
+
+    if (changed || removed) {
       if (chatWith) {
         markChatSeen(chatWith);
         appendChatBubblesOnly();
@@ -172,6 +373,24 @@ async function pollMessagesFast() {
   }
 }
 
+function renderBubbleHtml(m, me) {
+  const isMine = cleanUser(m.sender_username) === me;
+  const text = getMsgDisplayContent(m);
+  const edited = isMsgEdited(m);
+  const safeId = esc(m.id);
+  return `<div class="bubble ${isMine ? 'mine' : 'theirs'}"
+    onmousedown="startHold(this, () => openMessageHoldMenu('${safeId}'))"
+    onmouseup="cancelHold(this)"
+    onmouseleave="cancelHold(this)"
+    ontouchstart="startHold(this, () => openMessageHoldMenu('${safeId}'))"
+    ontouchend="cancelHold(this)"
+    ontouchmove="cancelHold(this)"
+    oncontextmenu="event.preventDefault()">
+    ${esc(text)}
+    ${edited ? `<span class="editedTag">edited</span>` : ''}
+  </div>`;
+}
+
 function appendChatBubblesOnly() {
   const me = cleanUser(db.current);
   const other = cleanUser(chatWith);
@@ -180,10 +399,10 @@ function appendChatBubblesOnly() {
   const convo = cachedMessages.filter(m => {
     const s = cleanUser(m.sender_username);
     const r = cleanUser(m.receiver_username);
-    return (s === me && r === other) || (s === other && r === me);
+    return ((s === me && r === other) || (s === other && r === me)) && isMessageVisibleForMe(m);
   });
   const canSend = iFollow(other);
-  box.innerHTML = `${!canSend ? `<div class="notice">Follow @${esc(other)} first to send messages.</div>` : ''}${convo.map(m => `<div class="bubble ${cleanUser(m.sender_username) === me ? 'mine' : 'theirs'}">${esc(m.content)}</div>`).join('') || '<div class="empty">No messages yet</div>'}`;
+  box.innerHTML = `${!canSend ? `<div class="notice">Follow @${esc(other)} first to send messages.</div>` : ''}${convo.map(m => renderBubbleHtml(m, me)).join('') || '<div class="empty">No messages yet</div>'}`;
   box.scrollTop = box.scrollHeight;
 }
 
@@ -193,7 +412,13 @@ function startLiveMessageSync() {
   pollMessagesFast();
   msgChannel = sb
     .channel('together-live-msgs-' + cleanUser(db.current))
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, payload => {
+      if (payload?.eventType === 'DELETE' && payload?.old?.id) {
+        cachedMessages = cachedMessages.filter(m => String(m.id) !== String(payload.old.id));
+        if (chatWith) appendChatBubblesOnly();
+        else if (tab === 'message') messagePage();
+        return;
+      }
       if (payload?.new) {
         const changed = mergeMessages([payload.new]);
         if (changed) {
@@ -330,12 +555,14 @@ function go(t) {
   viewedUser = null;
   profileFollowTab = null;
   userViewFollowTab = null;
+  editingMsgId = null;
   render();
 }
 function openUserProfile(u) {
   viewedUser = cleanUser(u);
   chatWith = null;
   userViewFollowTab = null;
+  editingMsgId = null;
   tab = 'userView';
   render();
 }
@@ -669,6 +896,14 @@ function userDetailPage() {
   `;
 }
 
+function handleChatRowClick(username) {
+  if (didLongPress) {
+    didLongPress = false;
+    return;
+  }
+  openChat(username);
+}
+
 function messagePage() {
   const me = cleanUser(db.current); if (!me) return;
   if (chatWith) { chatScreen(); return; }
@@ -679,6 +914,7 @@ function messagePage() {
 
   const grouped = {};
   cachedMessages.forEach(m => {
+    if (!isMessageVisibleForMe(m)) return;
     const s = cleanUser(m.sender_username);
     const r = cleanUser(m.receiver_username);
     if (s !== me && r !== me) return;
@@ -687,7 +923,7 @@ function messagePage() {
     if (!prev || String(m.created_at) >= String(prev.created_at)) {
       grouped[other] = {
         username: other,
-        last: m.content,
+        last: getMsgDisplayContent(m),
         created_at: m.created_at,
         latestMsg: m
       };
@@ -705,10 +941,19 @@ function messagePage() {
     <h3 style="margin-top:16px">Your chats</h3>
     <div class="list" style="margin-bottom:14px">${sortedChats.map(v => {
       const unseen = isChatUnseen(v.username, v.latestMsg);
-      return `<div class="chatrow ${unseen ? 'unread' : ''}" onclick="openChat('${esc(v.username)}')">
+      const uSafe = esc(v.username);
+      return `<div class="chatrow ${unseen ? 'unread' : ''}"
+        onclick="handleChatRowClick('${uSafe}')"
+        onmousedown="startHold(this, () => openChatHoldMenu('${uSafe}'))"
+        onmouseup="cancelHold(this)"
+        onmouseleave="cancelHold(this)"
+        ontouchstart="startHold(this, () => openChatHoldMenu('${uSafe}'))"
+        ontouchend="cancelHold(this)"
+        ontouchmove="cancelHold(this)"
+        oncontextmenu="event.preventDefault()">
         ${avatar(v.username, v.username)}
         <div class="details">
-          <b>@${esc(v.username)} ${unseen ? '<span class="newBadge">New message</span>' : ''}</b>
+          <b>@${uSafe} ${unseen ? '<span class="newBadge">New message</span>' : ''}</b>
           <small>${unseen ? 'New message · ' : ''}${esc(v.last)}</small>
         </div>
         <span>›</span>
@@ -721,6 +966,7 @@ function messagePage() {
 function openChat(n) {
   chatWith = cleanUser(n);
   viewedUser = null;
+  editingMsgId = null;
   markChatSeen(chatWith);
   chatScreen();
   pollMessagesFast();
@@ -736,12 +982,12 @@ function chatScreen() {
   const convo = cachedMessages.filter(m => {
     const s = cleanUser(m.sender_username);
     const r = cleanUser(m.receiver_username);
-    return (s === me && r === other) || (s === other && r === me);
+    return ((s === me && r === other) || (s === other && r === me)) && isMessageVisibleForMe(m);
   });
 
   $('#main').innerHTML = `<div class="chatview">
     <div class="chathead">
-      <button class="btn ghost" onclick="chatWith=null;go('message')">←</button>
+      <button class="btn ghost" onclick="chatWith=null;editingMsgId=null;go('message')">←</button>
       ${avatar(other, other)}
       <div style="flex:1" onclick="openUserProfile('${esc(other)}')">
         <b style="cursor:pointer">@${esc(other)}</b>
@@ -751,11 +997,12 @@ function chatScreen() {
     </div>
     <div class="msgs" id="msgs">
       ${!canSend ? `<div class="notice">Follow @${esc(other)} first to send messages.</div>` : ''}
-      ${convo.map(m => `<div class="bubble ${cleanUser(m.sender_username) === me ? 'mine' : 'theirs'}">${esc(m.content)}</div>`).join('') || '<div class="empty">No messages yet</div>'}
+      ${convo.map(m => renderBubbleHtml(m, me)).join('') || '<div class="empty">No messages yet</div>'}
     </div>
+    ${editingMsgId ? `<div class="editingBanner"><span>✏️ Editing message…</span><button class="btn ghost" style="padding:3px 9px;font-size:11px" onclick="cancelEditMessage()">Cancel</button></div>` : ''}
     <div class="sendbar">
-      <input id="msgInput" placeholder="${canSend ? 'Write a message…' : `Follow @${esc(other)} to send message`}" ${canSend ? '' : 'disabled'} onkeydown="if(event.key==='Enter')sendMsg()">
-      <button class="btn" onclick="sendMsg()" ${canSend ? '' : 'disabled'}>Send</button>
+      <input id="msgInput" placeholder="${editingMsgId ? 'Edit your message…' : (canSend ? 'Write a message…' : `Follow @${esc(other)} to send message`)}" ${canSend ? '' : 'disabled'} onkeydown="if(event.key==='Enter')sendMsg()">
+      <button class="btn" onclick="sendMsg()" ${canSend ? '' : 'disabled'}>${editingMsgId ? 'Save' : 'Send'}</button>
     </div>
   </div>`;
   const box = $('#msgs');
@@ -776,6 +1023,34 @@ async function sendMsg() {
   const content = (inp?.value || '').trim();
   if (!content) return;
 
+  // Handle Edit Mode
+  if (editingMsgId) {
+    const targetId = editingMsgId;
+    editingMsgId = null;
+    if (inp) inp.value = '';
+
+    db.editedMsgs[targetId] = content;
+    save();
+
+    const targetObj = cachedMessages.find(m => String(m.id) === targetId);
+    if (targetObj) {
+      targetObj.content = content;
+      targetObj._edited = true;
+    }
+    chatScreen();
+
+    if (sb && !targetId.startsWith('temp-')) {
+      try {
+        await sb.from('messages')
+          .update({ content: content + ' [edited]' })
+          .eq('id', targetObj ? targetObj.id : targetId)
+          .eq('sender_username', me);
+      } catch (e) {}
+    }
+    return;
+  }
+
+  // Normal Send Mode
   if (inp) inp.value = '';
   const tempId = 'temp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
   const tempMsg = {
@@ -783,6 +1058,7 @@ async function sendMsg() {
     sender_username: me,
     receiver_username: other,
     content,
+    _edited: false,
     created_at: new Date().toISOString()
   };
   cachedMessages = [...cachedMessages, tempMsg];
@@ -1023,6 +1299,7 @@ function logout() {
   viewedUser = null;
   profileFollowTab = null;
   userViewFollowTab = null;
+  editingMsgId = null;
   render();
 }
 
